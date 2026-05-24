@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Aroma — About</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body class="site-page">
+<header class="main-header" id="mainHeader">
+  <div class="header-inner">
+    <a href="home.html" class="logo">☕ Cafe Aroma</a>
+    <nav class="main-nav">
+      <a href="home.html" class="nav-link">Home</a>
+      <a href="about.html" class="nav-link active">About</a>
+      <a href="menu.html" class="nav-link">Menu</a>
+      <a href="gallery.html" class="nav-link">Gallery</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="dark-mode-btn" onclick="toggleDark()">🌙</button>
+      <button class="cart-btn" onclick="openCart()">🛒 <span class="cart-count" id="cartCount">0</span></button>
+      <div class="profile-wrap">
+        <button class="profile-btn" onclick="toggleProfile()" id="profileBtn">
+          <span class="profile-avatar" id="profileAvatar">A</span>
+          <span id="profileName">Account</span> ▾
+        </button>
+        <div class="profile-dropdown" id="profileDropdown">
+          <div class="profile-info">
+            <div class="profile-avatar-lg" id="profileAvatarLg">A</div>
+            <div><div class="profile-full-name" id="profileFullName">User</div><div class="profile-email" id="profileEmail">user@email.com</div></div>
+          </div>
+          <hr class="profile-divider">
+          <button class="profile-menu-item" onclick="openOrderHistory()">📦 Order History</button>
+          <button class="profile-menu-item" onclick="handleLogout()">🚪 Logout</button>
+        </div>
+      </div>
+    </div>
+    <button class="hamburger" onclick="toggleMobileNav()">☰</button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="home.html">Home</a><a href="about.html">About</a>
+    <a href="menu.html">Menu</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a>
+  </div>
+</header>
+
+<div class="order-bar">
+  <div class="order-bar-inner">
+    <span class="order-label">Order Type:</span>
+    <button class="order-type-btn active" onclick="setOrderType('dine')" id="ot-dine">🍽️ Dine In</button>
+    <button class="order-type-btn" onclick="setOrderType('takeaway')" id="ot-takeaway">🥡 Takeaway</button>
+    <button class="order-type-btn" onclick="setOrderType('delivery')" id="ot-delivery">🛵 Delivery</button>
+    <div class="delivery-address-wrap" id="deliveryAddressWrap" style="display:none">
+      <input type="text" id="deliveryAddress" placeholder="Enter delivery address...">
+    </div>
+  </div>
+</div>
+
+<section class="page-hero">
+  <h1><em>Our Story</em></h1>
+  <p>A journey brewed with passion</p>
+</section>
+
+<section class="about-page-section">
+  <div class="about-page-grid">
+    <div class="about-page-img">
+      <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=700&q=80" alt="Cafe interior">
+    </div>
+    <div class="about-page-text">
+      <p class="section-tag">Who We Are</p>
+      <h2><em>Born from a love of coffee</em></h2>
+      <p>Cafe Aroma was founded in 2010 by two coffee enthusiasts who believed that great coffee deserves a great space. We started as a tiny corner shop and grew into a beloved neighbourhood institution, known for our single-origin brews, artisan bakes, and genuinely warm hospitality.</p>
+      <p>Every bean we use is carefully sourced from sustainable farms across Ethiopia, Colombia, and Guatemala. We roast in small batches to preserve the unique character of each origin — because we believe coffee should tell the story of where it came from.</p>
+    </div>
+  </div>
+
+  <div class="about-stats">
+    <div class="stat-card"><span class="stat-num">15+</span><span class="stat-label">Years of Brewing</span></div>
+    <div class="stat-card"><span class="stat-num">50+</span><span class="stat-label">Menu Items</span></div>
+    <div class="stat-card"><span class="stat-num">10K+</span><span class="stat-label">Happy Customers</span></div>
+    <div class="stat-card"><span class="stat-num">3</span><span class="stat-label">City Locations</span></div>
+  </div>
+
+  <div class="about-page-grid reverse">
+    <div class="about-page-text">
+      <p class="section-tag">Our Philosophy</p>
+      <h2><em>Slow coffee, fast friendships</em></h2>
+      <p>We believe the best moments happen over a shared cup. Our cafe is designed to be your third place — not home, not work, but somewhere you belong. Comfortable chairs, warm lighting, the smell of fresh-ground coffee, and a team that remembers your order.</p>
+      <p>We are proud to be zero-waste certified, partnering with local farms for our food ingredients and composting all our coffee grounds. Sipping here means you're part of something bigger.</p>
+    </div>
+    <div class="about-page-img">
+      <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700&q=80" alt="Coffee process">
+    </div>
+  </div>
+</section>
+
+<!-- Shared Modals -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><h3>Your Order</h3><button onclick="closeCart()" class="cart-close">✕</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row"><span>Subtotal</span><span id="cartTotal">₹0</span></div>
+    <button class="btn-primary full-width" onclick="openCheckout()">Proceed to Checkout</button>
+  </div>
+</div>
+<div class="modal-overlay" id="checkoutOverlay" style="display:none">
+  <div class="modal checkout-modal">
+    <button class="modal-close" onclick="closeCheckout()">✕</button>
+    <h2>Checkout</h2>
+    <div id="checkoutOrderSummary"></div>
+    <div class="checkout-total-row"><span>Total</span><span id="checkoutTotal">₹0</span></div>
+    <div class="payment-section">
+      <h4>Payment Method</h4>
+      <div class="payment-options" id="paymentOptions"></div>
+      <div id="upiSection" style="display:none">
+        <div class="qr-wrap">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=upi://pay?pa=cafearoma@upi&pn=CafeAroma" alt="UPI QR">
+          <p>Scan to pay via UPI</p>
+        </div>
+        <div class="form-group"><label>Or enter UPI ID</label><input type="text" id="upiId" placeholder="yourname@upi"></div>
+      </div>
+    </div>
+    <button class="btn-primary full-width" onclick="placeOrder()">Place Order 🎉</button>
+  </div>
+</div>
+<div class="modal-overlay" id="orderHistoryOverlay" style="display:none">
+  <div class="modal"><button class="modal-close" onclick="closeOrderHistory()">✕</button><h2>Order History</h2><div id="orderHistoryContent"></div></div>
+</div>
+
+<div class="modal-overlay" id="reservationsOverlay" style="display:none">
+  <div class="modal">
+    <button class="modal-close" onclick="closeReservations()">✕</button>
+    <h2>My Reservations</h2>
+    <div id="reservationsContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer class="main-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span class="logo">☕ Cafe Aroma</span><p>Where every cup tells a story.</p></div>
+    <div class="footer-links"><a href="home.html">Home</a><a href="menu.html">Menu</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></div>
+    <div class="footer-copy">© 2025 Cafe Aroma. All rights reserved.</div>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script>requireAuth(); initPage();</script>
+</body>
+</html>
